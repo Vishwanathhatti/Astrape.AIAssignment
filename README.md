@@ -2,6 +2,8 @@
 
 A full-stack e-commerce platform built with React, Node.js, and MongoDB, featuring role-based access control for customers and administrators.
 
+**GitHub Repository**: [https://github.com/Vishwanathhatti/Astrape.AIAssignment.git](https://github.com/Vishwanathhatti/Astrape.AIAssignment.git)
+
 ## 🚀 Tech Stack
 
 ### Frontend
@@ -131,6 +133,21 @@ A full-stack e-commerce platform built with React, Node.js, and MongoDB, featuri
 - **User (Customer)**: Can browse products, add to cart, place orders, manage addresses
 - **Admin**: Can access admin dashboard, manage products, view orders, manage users
 
+### Creating an Admin User
+To create an admin user, follow these steps:
+
+1. **Sign up a regular user** through the application's signup page (`/signup`)
+2. **Access MongoDB** (either through MongoDB Compass, mongo shell, or your preferred MongoDB client)
+3. **Find the user** in the `users` collection
+4. **Update the role** from `"user"` to `"admin"`:
+   ```javascript
+   db.users.updateOne(
+     { email: "admin@example.com" },
+     { $set: { role: "admin" } }
+   )
+   ```
+5. **Restart the application** to ensure the changes take effect
+
 ### Access Control Implementation
 - **Frontend**: `AdminRedirect` component automatically redirects admins to `/admin`
 - **Backend**: `protect` and `admin` middleware protect routes
@@ -192,6 +209,16 @@ A full-stack e-commerce platform built with React, Node.js, and MongoDB, featuri
    npm start
    ```
    Server will run on `http://localhost:5000`
+
+5. **Create an Admin User** (Optional)
+   - Sign up a regular user through the application
+   - Access MongoDB and update the user's role to "admin":
+   ```javascript
+   db.users.updateOne(
+     { email: "your-admin-email@example.com" },
+     { $set: { role: "admin" } }
+   )
+   ```
 
 ### Frontend Setup
 

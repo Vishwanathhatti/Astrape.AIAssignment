@@ -108,10 +108,4 @@ npm run dev
 - **Backend:** Node.js, Express, MongoDB, JWT  
 - **Other:** bcrypt, dotenv, mongoose  
 
----
-
-## 📌 Future Enhancements  
-- Payment gateway integration  
-- Product reviews & ratings  
-- Wishlist functionality  
 
